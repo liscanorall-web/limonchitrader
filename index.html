@@ -364,10 +364,16 @@
     .wide{grid-template-rows:auto auto auto auto 1fr auto}
     .s-anun{grid-column:2/12;grid-row:3}
     .s-res{grid-row:4/6}.s-pasos{grid-row:4}.s-trust{grid-row:5}
+    body.sin-res .s-pasos{grid-column:1/7;grid-row:4}
+    body.sin-res .s-trust{grid-column:7/-1;grid-row:4}
   }
+  /* Resultados guardados pero ocultos: solo se ven abriendo la página con ?ver=resultados */
+  body.sin-res .s-res,body.sin-res .solo-res{display:none!important}
+  body:not(.sin-res) .solo-sin-res{display:none!important}
 </style>
 </head>
 <body>
+<script>/* Sección de resultados oculta. Para verla: limonchitrader.trade/?ver=resultados */if(!/[?&]ver=resultados/.test(location.search))document.body.classList.add('sin-res')</script>
 <canvas id="chart" aria-hidden="true"></canvas>
 <div class="beast bear" aria-hidden="true"></div><div class="beast bull" aria-hidden="true"></div>
 <div class="glow-l"></div><div class="glow-r"></div><div class="vignette"></div>
@@ -436,7 +442,8 @@
       <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
     </a>
   </nav>
-  <a class="more" href="#resultados">Mira los resultados y cómo entrar <span>↓</span></a>
+  <a class="more solo-res" href="#resultados">Mira los resultados y cómo entrar <span>↓</span></a>
+  <a class="more solo-sin-res" href="#pasos">Mira cómo entrar <span>↓</span></a>
 </div>
 
 <div class="wide">
@@ -569,7 +576,7 @@
         <h3>Comunidad</h3>
         <a href="https://t.me/LimonchiAsistente_bot?start=web" target="_blank" rel="noopener">Entra gratis al VIP</a>
         <a href="https://t.me/publicolimonchitrader" target="_blank" rel="noopener">Comunidad pública</a>
-        <a href="#resultados">Resultados</a>
+        <a class="solo-res" href="#resultados">Resultados</a>
         <a href="#pasos">Cómo entrar</a>
       </div>
       <div class="foot-col">
