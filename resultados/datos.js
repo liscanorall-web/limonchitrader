@@ -111,7 +111,8 @@ window.RESULTADOS = [
   {
     fecha: '2026-11-29',
     sesiones: [
-      { nombre: 'Sesión 1 · mañana', img: 'resultados/2026-11-29-sesion-1.png', w: 427, h: 446, g: 9, p: 0 }
+      { nombre: 'Sesión 1 · mañana', img: 'resultados/2026-11-29-sesion-1.png', w: 427, h: 446, g: 9, p: 0 },
+      { nombre: 'Sesión 2 · tarde', img: 'resultados/2026-11-29-sesion-2.png', w: 367, h: 380, g: 14, p: 2 }
     ]
   }
 ];
