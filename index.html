@@ -367,13 +367,13 @@
     body.sin-res .s-pasos{grid-column:1/7;grid-row:4}
     body.sin-res .s-trust{grid-column:7/-1;grid-row:4}
   }
-  /* Resultados guardados pero ocultos: solo se ven abriendo la página con ?ver=resultados */
+  /* Resultados guardados pero ocultos: solo se ven con la clave privada */
   body.sin-res .s-res,body.sin-res .solo-res{display:none!important}
   body:not(.sin-res) .solo-sin-res{display:none!important}
 </style>
 </head>
 <body>
-<script>/* Sección de resultados oculta. Para verla: limonchitrader.trade/?ver=resultados */if(!/[?&]ver=resultados/.test(location.search))document.body.classList.add('sin-res')</script>
+<script>/* Sección de resultados oculta. Solo se muestra con la clave privada de Richard en ?ver=<clave> (aquí solo está su huella SHA-256). */document.body.classList.add('sin-res');(function(){var m=location.search.match(/[?&]ver=([^&]+)/);if(!m||!window.crypto||!crypto.subtle)return;crypto.subtle.digest('SHA-256',new TextEncoder().encode(decodeURIComponent(m[1]).trim().toLowerCase())).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('');if(h==='cbe01229fbdbd0cabfb791c991d3d74c85a3bc234fd589ffa3b4f9fd968157c8')document.body.classList.remove('sin-res')})})()</script>
 <canvas id="chart" aria-hidden="true"></canvas>
 <div class="beast bear" aria-hidden="true"></div><div class="beast bull" aria-hidden="true"></div>
 <div class="glow-l"></div><div class="glow-r"></div><div class="vignette"></div>
