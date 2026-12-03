@@ -392,11 +392,13 @@
   @media(max-width:380px){.avatar{width:182px;height:182px;margin-bottom:24px}h1{font-size:clamp(29px,9vw,38px)}}
   @media(prefers-reduced-motion:reduce){.avatar .ring,.avatar .halo{animation:none!important}}
 
-  /* Logo maestro HD: no reescalar una miniatura; aprovechar el círculo sin cortar el nombre. */
-  .avatar img{object-fit:contain;object-position:center;background:#050505;transform:scale(1.10);clip-path:circle(45.45% at 50% 50%);filter:none;image-rendering:auto}
-  .avatar .shine{display:none}
-  .avatar .halo{opacity:.42}
-  .avatar .live{bottom:-2px}
+  /* Logotipo maestro HD: formato original 3:2, sin recortes ni escalado CSS. */
+  .avatar{width:min(100%,360px);height:auto;aspect-ratio:3/2;margin-bottom:32px;animation:none;flex:none}
+  .avatar img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;object-position:center;background:#050505;border-radius:12px;transform:none;clip-path:none;filter:none;image-rendering:auto}
+  .avatar .ring,.avatar .shine{display:none}
+  .avatar .halo{inset:-12px;border-radius:18px;opacity:.22}
+  .avatar .live{bottom:0;transform:translate(-50%,50%)}
+  @media(min-width:1024px){.avatar{width:min(100%,330px);margin-bottom:28px}}
 </style>
 </head>
 <body>
@@ -410,7 +412,7 @@
   <div class="avatar">
     <div class="halo"></div>
     <div class="ring"></div>
-    <img src="/icons/limonchi-logo-hd.png" alt="Logo Limonchi Trader" width="1536" height="1024" fetchpriority="high">
+    <img src="./icons/limonchi-logo-hd.png?v=20261203-2" alt="Logo Limonchi Trader" width="1536" height="1024" fetchpriority="high">
     <div class="shine"></div>
     <div class="live"><i></i>TRADING EN VIVO</div>
   </div>
