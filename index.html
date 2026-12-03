@@ -399,6 +399,67 @@
   .avatar .halo{inset:-12px;border-radius:18px;opacity:.22}
   .avatar .live{bottom:0;transform:translate(-50%,50%)}
   @media(min-width:1024px){.avatar{width:min(100%,330px);margin-bottom:28px}}
+
+  /* Bento Grid · responsive layout, original HD brand and existing functionality */
+  main{max-width:1220px;padding:24px clamp(14px,3vw,34px) 36px;gap:14px}
+  .top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:none;min-height:0;padding:0;align-items:stretch}
+  .bento-brand,.wide>.sec:not(.s-promo):not(.s-anun){min-width:0;background:linear-gradient(145deg,#1c1e23f5,#0d0e12f5);border:1px solid #d4af3733;border-radius:24px;padding:clamp(16px,2.4vw,30px);box-shadow:0 12px 35px #0005}
+  .bento-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 12%,#d4af3714,transparent 58%),linear-gradient(145deg,#181a1ef5,#090909f5);overflow:hidden}
+  .bento-brand .avatar{width:min(100%,360px);margin-bottom:28px}
+  .bento-brand h1{font-size:clamp(29px,5vw,47px);white-space:normal;flex-wrap:wrap;gap:7px;line-height:1.04}
+  .bento-brand .bio{max-width:420px}
+  .bento-brand .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:420px;gap:8px;margin:20px 0 0}
+  .bento-brand .stat{padding:10px 4px;min-width:0;background:#ffffff06;backdrop-filter:none}
+  .bento-brand .stat span{font-size:10px;letter-spacing:.02em;overflow-wrap:anywhere}
+  .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+  .links .btn{min-width:0;min-height:138px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px;border-radius:22px;background:linear-gradient(150deg,#22252bf5,#111318f5);box-shadow:0 8px 26px #0004;backdrop-filter:none;animation:none}
+  .links .btn .txt{flex:0;max-width:100%;overflow-wrap:anywhere}
+  .links .btn .txt strong{font-size:clamp(15px,2vw,19px);line-height:1.18}
+  .links .btn .txt small{font-size:12px;line-height:1.4;margin-top:5px}
+  .links .btn .ico{width:42px;height:42px}
+  .links .btn .arrow{position:absolute;top:17px;right:13px;width:18px;height:18px}
+  .links .btn.hero{grid-column:1/-1;min-height:124px;justify-content:center;flex-direction:row;align-items:center;padding:30px 34px 20px 18px;background:linear-gradient(115deg,#ffe6a0,#d4af37 60%,#bb8d32);box-shadow:0 10px 26px #d4af3722}
+  .links .btn.hero .txt{flex:1}
+  .links .btn.hero .txt strong{font-size:clamp(20px,3vw,27px)}
+  .links .btn.hero .arrow{top:auto;right:12px}
+  .links .btn.hero::before{animation:none}
+  .links .btn:hover,.links .btn:focus-visible{transform:translateY(-2px);outline:2px solid #d4af37;outline-offset:2px}
+  .links .btn.hero:hover .txt strong{color:#14100a}
+  .top .more{display:flex;justify-content:center;align-items:center;gap:8px;margin:0;padding:12px;border:1px solid #d4af3722;border-radius:14px;color:var(--muted);text-decoration:none;font-size:12px}
+  .wide{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;gap:14px;align-items:stretch}
+  .wide>.sec,.wide>.foot{grid-column:1/-1;grid-row:auto;margin:0;min-width:0;animation:none}
+  .wide>.sec h2{text-align:left;font-size:clamp(27px,3vw,35px);margin-bottom:18px}
+  .wide .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .wide .card{min-width:0;background:#ffffff06;border-color:#ffffff12;padding:14px;backdrop-filter:none;overflow-wrap:anywhere}
+  .wide .s-vip .card:first-child{grid-column:1/-1;background:linear-gradient(135deg,#d4af3715,#ffffff05);border-color:#d4af3744}
+  .wide .s-vip .card:last-child{grid-column:1/-1}
+  .wide .promo,.wide .anun{height:100%;animation:none}
+  .wide .anun h2{text-align:center}
+  .wide .s-faq{display:block}
+  .wide .trust ul,.wide .steps li,.wide .faq details{background:#ffffff06;backdrop-filter:none;border-color:#ffffff12}
+  .beast{opacity:.13!important}#chart{opacity:.17}.glow-l,.glow-r{opacity:.12}
+  .ticker{width:100%;margin:12px 0 0;border-radius:12px}.foot{width:100%}
+  @media(min-width:740px){
+    .top{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+    .top .more{grid-column:1/-1}
+    .links{grid-template-rows:auto 1fr 1fr}
+    .links .btn{min-height:150px;padding:19px}
+    .links .btn.hero{min-height:125px}
+    .wide{grid-template-columns:repeat(12,minmax(0,1fr))}
+    .wide>.s-vip{grid-column:1/-1}
+    .wide .s-vip .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .wide .s-vip .card:first-child,.wide .s-vip .card:last-child{grid-column:span 2}
+    .wide>.s-promo{grid-column:1/5}
+    .wide>.s-anun{grid-column:5/-1}
+    .wide>.s-promo[hidden]+.s-anun{grid-column:1/-1}
+    .wide>.s-res{grid-column:1/-1}
+    .wide>.s-pasos,.wide>.s-trust,body.sin-res .wide>.s-pasos,body.sin-res .wide>.s-trust{grid-column:span 6;grid-row:auto}
+    .wide>.s-faq{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .wide>.s-faq h2{grid-column:1/-1}
+  }
+  @media(max-width:350px){.links{grid-template-columns:minmax(0,1fr)}.links .btn{min-height:112px}.wide .cards{grid-template-columns:minmax(0,1fr)}}
+  @media(prefers-reduced-motion:reduce){.bento-brand *,.links *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -409,6 +470,7 @@
 
 <main>
 <div class="top">
+  <div class="bento-brand">
   <div class="avatar">
     <div class="halo"></div>
     <div class="ring"></div>
@@ -439,7 +501,8 @@
     <div class="stat red"><strong>24/7</strong><span>Crypto IDX</span></div>
   </div>
 
-  <nav class="links">
+  </div>
+  <nav class="links" aria-label="Comunidad y redes sociales">
     <a class="btn hero" href="https://t.me/LimonchiAsistente_bot?start=web" target="_blank" rel="noopener">
       <span class="tag">GRATIS</span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
