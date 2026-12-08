@@ -17,7 +17,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - name: Create Android project
         shell: bash
         run: |
@@ -103,7 +105,6 @@ jobs:
           EOF
       - name: Build and verify APK
         run: |
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
           cd live-app
           gradle --no-daemon assembleDebug
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
